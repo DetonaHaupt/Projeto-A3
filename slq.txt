@@ -1,0 +1,28 @@
+CREATE DATABASE academia;
+GO
+
+USE academia;
+GO
+
+-- Tabela de Alunos
+CREATE TABLE alunos (
+    id INT IDENTITY(1,1) PRIMARY KEY, -- 'IDENTITY' substitui o 'AUTO_INCREMENT'
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) NOT NULL,
+    data_nascimento DATE,
+    telefone VARCHAR(15),
+    email VARCHAR(100)
+);
+GO
+
+-- Tabela de Treinos
+CREATE TABLE treinos (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    aluno_id INT NOT NULL,
+    tipo_treino VARCHAR(50),
+    descricao VARCHAR(MAX), -- 'VARCHAR(MAX)' é melhor que 'TEXT' no SQL Server
+    duracao_minutos INT,
+    data_inicio DATE,
+    FOREIGN KEY (aluno_id) REFERENCES alunos(id) ON DELETE CASCADE
+);
+GO
